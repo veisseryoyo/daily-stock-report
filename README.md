@@ -33,3 +33,11 @@
 מפתחות: תמיד לוודא ששמות ה-Secrets ב-GitHub תואמים בדיוק למילים FINNHUB_KEY ו-DISCORD_WEBHOOK.
 
 שינוי מניות: כדי להוסיף מניות נוספות, פשוט מעדכנים את רשימת ה-WATCHLIST בקוד.
+
+---
+
+## Technical notes (2026-12-11)
+
+- Secrets stay in GitHub: `FINNHUB_KEY`, `DISCORD_WEBHOOK`. The ticker and share count can be overridden with repository variables `REPORT_SYMBOL` and `REPORT_SHARES` (defaults `T` and `24`).
+- The script now uses request timeouts, checks HTTP status, and exits non-zero when the quote or the Discord post fails, so failures appear in the Actions log instead of announcing success.
+- Offline regression tests: `python3 -m unittest discover -s tests` (no network, no Discord).

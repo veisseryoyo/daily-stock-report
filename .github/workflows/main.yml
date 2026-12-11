@@ -24,4 +24,6 @@ jobs:
         env:
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          REPORT_SYMBOL: ${{ vars.REPORT_SYMBOL || 'T' }}
+          REPORT_SHARES: ${{ vars.REPORT_SHARES || '24' }}
         run: python script.py
